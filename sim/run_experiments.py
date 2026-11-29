@@ -97,6 +97,10 @@ def experiments(seeds):
     out["robust"] = [(sc, pol, base, s, {}) for sc in envs.values() for pol in robust for s in S]
     out["robust"] += [(sc, ProposedWithNotice(name=f"proposed+rebalance p={p}"), replace(base, p=p), s, {})
                       for sc in envs.values() for p in (0.95, 0.99) for s in S]
+    # 회수 기억 기간: 위기 뒤 스팟으로 얼마나 빨리 돌아오는 게 좋은가 (같은 8개 환경)
+    out["memory"] = [(sc, ProposedWithNotice(name=f"proposed+rebalance p={p} hl={hl:g}h"),
+                      replace(base, p=p, ev_half_life=hl * 3600), s, {"p": p, "half_life_h": hl})
+                     for sc in envs.values() for p in (0.95, 0.99) for hl in (24, 6, 2, 0.5) for s in S]
     return out
 
 

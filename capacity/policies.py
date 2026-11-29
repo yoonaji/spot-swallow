@@ -54,6 +54,7 @@ class Config:
     od_max: int = 40
     tdown: float = 600.0
     p: float = 0.95
+    ev_half_life: float = 24 * 3600   # 회수 몰림(f_p)을 기억하는 반감기. 짧을수록 위기 뒤 스팟으로 빨리 돌아온다
     prices: Prices = field(default_factory=Prices)
 
 
