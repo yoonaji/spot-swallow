@@ -70,7 +70,7 @@ class Simulation:
         self.gap = gap
         self.future = future
         # 제어기는 과거 기록과, 시뮬레이션이 진행되며 드러나는 기록을 함께 본다
-        self.evhist = EvictionHistory(history + future, gap)
+        self.evhist = EvictionHistory(history + future, gap, half_life_s=cfg.ev_half_life)
 
         self.events = []
         self.seq = 0
